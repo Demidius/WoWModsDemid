@@ -10,6 +10,13 @@ end)
 local function openSettings()
     BearManaAlertOpenBarSettings()
 end
+local function openAnalysis()
+    if BearManaAlertOpenTankAnalysis then BearManaAlertOpenTankAnalysis() end
+end
+local function shortcutClick(_, mouseButton)
+    if mouseButton == "RightButton" then openAnalysis()
+    else openSettings() end
+end
 local shortcutEvents = CreateFrame("Frame")
 shortcutEvents:RegisterEvent("PLAYER_LOGIN")
 shortcutEvents:SetScript("OnEvent", function(self)
@@ -21,10 +28,11 @@ shortcutEvents:SetScript("OnEvent", function(self)
         local data = broker:NewDataObject("BearManaAlert", {
             type = "launcher",
             icon = "Interface\\Icons\\Ability_Racial_BearForm",
-            OnClick = openSettings,
+            OnClick = shortcutClick,
             OnTooltipShow = function(tooltip)
                 tooltip:AddLine("MyMana")
-                tooltip:AddLine("Нажмите, чтобы открыть настройки", 1, 1, 1)
+                tooltip:AddLine("ЛКМ: настройки маны", 1, 1, 1)
+                tooltip:AddLine("ПКМ: анализ медведя", 1, 1, 1)
             end,
         })
         if data then icons:Register("BearManaAlert", data, BearManaAlertDB.minimap) end
@@ -33,6 +41,7 @@ shortcutEvents:SetScript("OnEvent", function(self)
     -- A simple minimap button remains available if broker libraries are absent.
     local button = CreateFrame("Button", "BearManaAlertMinimapButton", Minimap)
     button:SetSize(32, 32)
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     button:SetFrameStrata("MEDIUM")
     button:SetPoint("TOPLEFT", Minimap, "TOPLEFT", -2, -2)
     button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
@@ -44,11 +53,11 @@ shortcutEvents:SetScript("OnEvent", function(self)
     border:SetSize(53, 53)
     border:SetPoint("TOPLEFT")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-    button:SetScript("OnClick", openSettings)
+    button:SetScript("OnClick", shortcutClick)
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("MyMana")
-        GameTooltip:AddLine("Нажмите, чтобы открыть настройки", 1, 1, 1)
+        GameTooltip:AddLine("ЛКМ: настройки маны, ПКМ: анализ медведя", 1, 1, 1)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", GameTooltip_Hide)
