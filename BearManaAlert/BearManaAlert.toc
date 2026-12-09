@@ -1,19 +1,10 @@
 ## Interface: 16001
 ## Title: MyMana
-## Notes: Configurable druid mana bar with threshold indicators.
+## Notes: Druid mana bar and bear tank equipment analysis.
 ## Author: Codex
-## Version: 1.11.0
+## Version: 1.12.0
 ## OptionalDeps: HidingBar
 ## SavedVariables: BearManaAlertDB
 BearManaAlert.lua
 ManaBar.lua
-
-
-
-
-
-
-
-
-
-
+BearTankAnalysis.lua
