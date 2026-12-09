@@ -14,7 +14,7 @@
 ## Установка
 
 1. На странице репозитория выбери **Code -> Download ZIP** и распакуй архив.
-2. Скопируй папки `BearManaAlert`, `AuctionPawn`, `VendorOrAuction`, `BuffReminder` и `PalMacros` в папку `World of Warcraft\_forever_\Interface\AddOns`.
+2. Скопируй папки `BearManaAlert`, `AuctionPawn`, `VendorOrAuction`, `BuffReminder`, `PalMacros` и `SnufkinsWarriorActions` в папку `World of Warcraft\_forever_\Interface\AddOns`.
 3. Внутри каждой папки аддона должен непосредственно лежать файл с расширением `.toc`.
 4. Перезапусти игру или выполни `/reload` и проверь список аддонов.
 
