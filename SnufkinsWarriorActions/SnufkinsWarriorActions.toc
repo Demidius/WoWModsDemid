@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Snufkin's Warrior Actions
+## Notes: Метки и атакующие макросы по наведению мыши с запасной выбранной целью
+## Author: Demid
+## Version: 0.1.0
+## SavedVariablesPerCharacter: WarriorActionsDB
+## IconTexture: Interface\Icons\Ability_Warrior_BattleShout
+
+Core.lua
